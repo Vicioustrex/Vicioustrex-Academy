@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+
+<html>
+    <head>
+        <meta charset="utf-8">
+        <title>Vicioustrex's subpage 3.0</title>
+        
+       <link rel='stylesheet' href='https://fonts.googleapis.com/css2?family=Lato&family=Material+Icons&family=Poppins&display=swap&'>
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.4/jquery.min.js"></script>
+
+    <link href="https://fonts.googleapis.com/css?family=Poppins:ital,wght@0,100;1,500&display=swap&effect=neon"rel="stylesheet"/>
+       	    <link rel="icon" type="image/png" href="image.png">
+        <style>
+            body{
+                margin: 0;
+                padding: 0;
+                background: rgb(18, 9, 1);
+                color: rgb(1, 0, 33);
+                text-shadow:
+                0 0 3px white,
+                0 0 5px white,
+                0 0 10px white,
+                0 0 20px  rgb(245, 163, 30),
+                0 0 25px rgb(245, 163, 30),
+                0 0 35px rgb(245, 163, 30),
+                0 0 48px rgb(245, 163, 30);
+                font-family: "Poppins", sans-serif;
+            }
+            
+            * {
+                transition: all 0.5s;
+            }
+            
+            p{
+                text-align: center;
+                padding: 0% 5%;
+                color:white;
+            }
+            
+            h1{
+                text-align: center;
+                color:white;
+            }
+
+        </style>
+
+        
+        <style>
+            @keyframes fadeIn {
+                from {
+                    opacity: 0%;
+                    left: -40%;
+                }
+                to {
+                    opacity: 100%;
+                    left: 0px;
+                }
+            }
+            @keyframes fadeOut {
+                to {
+                    opacity: 0%;
+                    left: -40%;
+                }
+                from {
+                    opacity: 100%;
+                    left: 0px;
+                }
+            }
+        </style>
+        
+        <style>
+            nav{
+                position:fixed;
+                top:0px;
+                width:40%;
+                height: 100%;
+                background: rgb(26, 14, 1);
+                
+                padding-top:2%;
+                                z-index: 100000;
+
+                text-align: center;
+            }
+            
+            #OpenNav{
+                position:fixed;
+                top:5px;
+                right: 5px;
+                font-size: 200%;
+                cursor: pointer;
+                z-index: 20000;
+            }
+            
+            .nav-section{
+                /*background: rgb(214, 216, 235, 20%);*/
+                /*margin-top: 2%;*/
+                padding: 5%;
+                width: 90%;
+                font-size: 200%;
+                z-index: 20000;
+
+            }
+            
+            .nav-section:hover{
+                background: rgb(255, 255, 255, 10%);
+            }
+            
+            
+            .hidden{
+                animation: fadeOut 1s 1;
+                left: -40%;
+            }
+            .block{
+                animation: fadeIn 1s 1;
+                left: 0%;
+            }
+        </style>
+        
+        
+        <style>
+            header{
+                width:100%;
+                height:550px;
+                /*https://upload.wikimedia.org/wikipedia/commons/7/70/Joseph_Firmenich_-_A_Southern_Landscape_with_Palms_in_the_Evening_Light.jpg
+                https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Sunrise_Matobo_Zimbabwe.jpg/330px-Sunrise_Matobo_Zimbabwe.jpg
+                
+                https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/SRER_Pasture1.jpg/960px-SRER_Pasture1.jpg
+                
+                */
+                filter: hue-rotate(-7deg);
+                background-image:linear-gradient(0deg, rgba(128, 55, 22,50%), rgba(189, 138, 76, 10%)), url(https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/Drzewo_%C5%BCycia.jpg/960px-Drzewo_%C5%BCycia.jpg);
+                background-position: center;
+                background-repeat: no-repeat;
+                background-size: cover;
+                background-attachment: fixed;
+                
+                text-align: center;
+                
+                padding-top: 15%;
+            }
+            canvas{
+                width:100%;
+                height:100%;
+            }
+            footer{
+                width:100%;
+
+                filter: hue-rotate(-7deg);
+                background-image:linear-gradient(0deg, rgba(128, 55, 22,50%), rgba(189, 138, 76, 10%)), url(https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/Drzewo_%C5%BCycia.jpg/960px-Drzewo_%C5%BCycia.jpg);
+                background-position: center;
+                background-repeat: no-repeat;
+                background-size: cover;
+                background-attachment: fixed;
+                
+                text-align: center;
+                
+                padding-top: 15%;
+                
+                margin-bottom: -15px;
+            }
+            header h1{
+                font-size: 572%;
+            }
+            header p{
+                font-size: 150%;
+            }
+            header h1, header h1{
+                /*z-index: 1;*/
+            }
+            
+            header{
+                /*z-index: -;*/
+            }
+            
+            #bro{
+                position: absolute;
+                top: 0px;
+                left:0px;
+                /*background: none;*/
+                height:600px;
+                z-index: 100;
+            }
+            #bro h1, #bro p{
+                z-index: 100;
+            }
+        </style>
+        
+        
+        <style>
+            #list{
+                display: flex;
+		    	justify-content: center;
+        flex-wrap: wrap;
+		    	width: 100%;
+		    	}
+        
+            #list div{
+                /*width: 95%;*/
+                margin: 2.5%;
+                /*background: rgba(10, 5, 0, 0);*/
+                backdrop-filter: blur(3px);
+
+                box-shadow:
+                0px 0px 0.12rem white,
+                0px 0px 0.23rem white,
+                0px 0px 0.35rem white,
+                0px 0px 0.6rem white,
+                0px 0px 0.8rem rgb(250, 153, 8),
+                0px 0px 1rem rgb(250, 153, 8);
+                color:rgb(1, 8, 28, 0);
+                padding: 2%;
+                border-radius: 10px;
+                max-width:200px;
+                min-width:60px;
+                /*max-height:120px;*/
+                /*min-height:60px;*/
+                
+            }
+            #list div:hover{
+                /*width: 110%;*/
+                margin: 1%;
+
+}
+#list2 img{
+                /*max-width:200px;*/
+
+                width:90%;
+}
+
+ul{
+    padding: 2%;
+}
+
+            #list div img{
+                max-width:300px;
+                min-width:50px;
+                width:100%;
+            }
+            
+            #list a{
+                color: white;
+                
+                font-size: 130%;
+		    	text-decoration: none;
+
+            }
+            
+            a{
+                color: rgb(250, 199, 97);
+                cursor: pointer;
+            }
+            
+            .ick{
+                margin: 3%;
+                /*background: rgb1(1, 8, 28, 0);*/
+                
+                box-shadow:
+                0px 0px 0.12rem white,
+                0px 0px 0.23rem white,
+                0px 0px 0.35rem white,
+                0px 0px 0.6rem white,
+                0px 0px 0.8rem rgb(250, 153, 8),
+                0px 0px 1rem rgb(250, 153, 8);
+                padding: 2%;
+                border-radius: 10px;
+                backdrop-filter: blur(3px);
+            }
+            .ick:hover{
+                margin: 2%;
+
+            }
+            
+            .ick h1, .ick p{
+                color: white;
+            }
+            
+            
+            
+        </style>
+        
+        <style>
+            #overCanvas{
+                position:fixed;
+                top: 0px;
+                left: 0px;
+                width: 100%;
+                pointer-events: none;
+                z-index: 5000;
+            }
+        </style>
+        
+        <style>
+            .more{
+                margin-top: 100px;
+            }
+        </style>
+        
+        
+        <style>
+            
+            #part-canvas{
+                position: fixed;
+                top: 0px;
+                left: 0px;
+                z-index: -1;
+            }
+        </style>
+        
+        <style>
+            #popup {
+                z-index: 999999;
+                width: 70%;
+                height: 70%;
+                position: fixed;
+                top: 15%;
+                left: 15%;
+                backdrop-filter: blur(10px);
+                padding: 2%;
+                font-size: 200%;
+                color: white;
+                background: rgba(0, 0, 0, 0.1);
+                    border-radius: 20px;
+            }
+            #no {
+        position: absolute;
+        left: 0px;
+        bottom: -6%;
+        color: rgba(252, 148, 166, 1);
+        font-size: 110%;
+            }
+            #yes {
+        position: absolute;
+        right: 0px;
+        bottom: -6%;
+        color: rgba(147, 250, 173, 1);
+        font-size: 110%;
+            }
+            
+            #no:hover {
+
+        font-size: 115%;
+            }
+            #yes:hover {
+
+        font-size: 115%;
+            }
+        </style>
+        
+        <style>
+            #HelloPeople h6 {
+        position: absolute;
+        right: 1%;
+        top: -10%;
+        }
+            
+        </style>
+        
+        <style>
+            #links p:hover {
+                text-decoration: underline;
+                cursor: pointer;
+            }
+                
+            #links {
+                /*display: flex;*/
+		    	/*justify-content: center;*/
+        /*flex-wrap: wrap;*/
+		    	width: 30%;
+		    	font-size: 120%;
+		    	}
+            #by {
+                /*display: flex;*/
+		    	/*justify-content: center;*/
+        /*flex-wrap: wrap;*/
+		    	width: 70%;
+		    	padding:5%;
+		    	font-size: 110%;
+		    	}
+
+                
+            #footer {
+                display: flex;
+		    	justify-content: center;
+        /*flex-wrap: wrap;*/
+		    	width: 90%;
+		    	}
+		    	
+		    	footer{
+		    	}
+            
+        </style>
+    </head>
+    <body>
+    
+    <canvas id = "overCanvas"></canvas>
+    
+    <nav id = "nav" class = "hidden">
+        <div class = "nav-section" onClick = "scene(1)">Home</div>
+        <div class = "nav-section" onClick = "scene(5)">How</div>
+        <div class = "nav-section" onClick = "scene(2)">About</div>
+        <div class = "nav-section"  onClick = "scene(3)">Projects</div>
+        <div class = "nav-section"  onClick = "scene(4)">News</div>
+    </nav>
+    
+    <main>
+        <span class = "material-icons" id = "OpenNav">menu</span>
+        
+        <canvas id = "part-canvas"></canvas>
+
+
+        <div class = "page">
+            <header>
+
+            <h1>Vicioustrex</h1>
+            
+            <p>The most overrated person on KA™</p>
+                
+            </header>
+            
+            <h1 class = "more">Welcome</h1>
+            
+
+            <p>Welcome to my subpage look around a little and I hope you subscribe!
+            </p>
+            
+            <div class = "ick">
+                <h1>About Me</h1>
+                <p>Who me well I program. I also breathe and eat! to find out more go <a onClick = "scene(2)">here</a>.</p>
+            </div>
+            <div class = "ick">
+                <h1>How</h1>
+                <p>Want to subscribe but don't know how? Head over <a onClick = "scene(5)">here</a> to find out.</p>
+            </div>
+            <div class = "ick">
+                <h1>My Projects</h1>
+                <p>My projects view them <a onClick = "scene(3)">here</a>. You can also view them on my profile <a href = "https://www.khanacademy.org/profile/kaid_1063463007130342809105382/projects" target = "_blank">here</a></p>
+            </div>
+            <div class = "ick">
+                <h1>News</h1>
+                <p>Want to know what I've been working on lately? Want to know any other useless stuff I may put in the news section? Well then head over <a onClick = "scene(4)">here</a>.</p>
+            </div>
+
+        </div>
+        <div class = "page">
+
+            <header>
+
+            <h1>About</h1>
+            
+            <p>All you need to know about the craziest person  on KA
+                
+            </header>
+
+                
+            <p style = "font-size: 120%;" class = "more">
+                Vicioustrex is an intermediate/simi-advanced
+                programer who mainly programs games with canvas.
+                He likes playing sports his favorite are Soccer and Water Polo, but he is best at Track and Cross Country. He hopes to go to college for the 300 or 400m hurdles .
+                He does not feel weird talking about himself in the third person which he finds really weird. ¯\_(ツ)_/¯
+                He really would like you to subscribe to him, and really sucks at writing as most of the sentences here all start with the same word.
+            </p>
+            
+
+
+                    </div>
+        <div class = "page">
+            <header>
+
+            <h1>Programs</h1>
+            
+            <p>Games, Graphics, And More</p>
+                
+            </header>
+            
+            <p style = "font-size: 120%;" class = "more">
+            <em>
+                The order is completely random and does not reflect the views of Vicioustrex on quality.
+                </em>
+            </p>
+            
+          <div id = "list">
+          </div>
+        </div>
+        <div class = "page">
+            <header>
+
+            <h1>News</h1>
+            
+            <p>All the latest news</p>
+                
+            </header>
+            
+            <div id = "HelloPeople">
+            </div>
+        </div>
+        <div class = "page">
+            <header>
+
+            <h1>How</h1>
+            
+            <p>What should I put here?</p>
+                
+            </header>
+            
+            <p>Subscribing is super easy just follow these three easy steps!</p>
+            
+            <div class = "ick">
+                <h1>Step #1</h1>
+                <p>Go down to the Tips and Thanks</p>
+            </div>
+            <div class = "ick">
+                <h1>Step #2</h1>
+                <p>Find the thread labled Subwich and post a single "🦖" to subscribe</p>
+            </div>
+            <div class = "ick">
+                <h1>Step #3</h1>
+                <p>This is the single most important step get your favorite treat and eat it this will help you associate subscribing to me with joy e̶v̶e̶n̶ ̶i̶f̶ ̶i̶t̶'̶s̶ ̶b̶e̶c̶a̶u̶s̶e̶ ̶o̶f̶ ̶t̶h̶e̶ ̶t̶r̶e̶a̶t̶,̶ ̶a̶n̶d̶ ̶n̶o̶t̶ ̶b̶e̶c̶a̶u̶s̶e̶ ̶y̶o̶u̶ ̶s̶u̶b̶s̶c̶r̶i̶b̶e̶d̶.</p>
+            </div>
+        </div>
+    </main>
+    
+    <footer>
+    
+    <div id = "footer">
+        <div id = "by">
+            Webpage made with love💖... and a few punches to my computer screen by  <a href = "https://www.khanacademy.org/profile/kaid_1063463007130342809105382" target = "_blank">Vicioustrex</a>
+        </div>
+        <div id = "links">
+            <p onClick = "scene(1)">Home</p>
+            <p onClick = "scene(5)">How</p>
+            <p onClick = "scene(2)">About</p>
+            <p onClick = "scene(3)">Projects</p>
+            <p onClick = "scene(4)">News</p>
+        </div>
+    </div>
+    
+<svg viewBox = '0 0 150 5'>
+
+   <path stroke = "rgb(255, 106, 0)"d = "M 0, 0 l 150, 0"/>
+</svg>
+        <p style = "margin-top: -10px;margin-bottom: 10px;">Copyright 2025 
+        <a href = "https://www.khanacademy.org/profile/kaid_1063463007130342809105382/projects" target = "_blank">
+        Vicioustrex</a>
+        under the 
+        <a href = "http://opensource.org/licenses/mit-license.php" target = "_blank">
+        MIT license</a></p>
+    </footer>
+
+    
+    <script type>
+        (function() {
+            
+        let headers = document.getElementsByTagName("header")
+        
+        for(let i of headers){
+        i.style.height = window.innerHeight+"px"
+        }
+        
+        let NavButton = document.getElementById("OpenNav")
+        let Nav = document.getElementById("nav")
+        
+        
+        NavButton.addEventListener('click', () => {
+            let NavDis = Nav.style.display;
+            
+                Nav.classList.toggle("block");
+
+        });
+        Nav.addEventListener('click', () => {
+            let NavDis = Nav.style.display;
+            
+                Nav.classList.toggle("block");
+
+        });        })();
+    </script>
+    
+    
+
+    
+    <script type>
+        (function() {
+        let canvas = document.getElementById("overCanvas")
+        let ctx = canvas.getContext('2d')
+        canvas.width = 600;
+        canvas.height = 600;
+        
+        //{
+    let partsCanvas = document.getElementById("part-canvas")
+    let parts = partsCanvas.getContext('2d')
+    
+    let width = window.innerWidth;
+    let height = window.innerHeight;
+    
+    partsCanvas.width = width;
+    partsCanvas.height = height;
+    
+    function random(min,max){
+        return min+Math.random()*(max-min);
+    }
+    
+    function ellipse(x, y, w, h) {
+        parts.beginPath();
+        parts.ellipse(x, y, w / 2, h / 2, 0, 0, 2 * Math.PI);
+        parts.fill();
+        parts.closePath();
+    };
+    
+    let frameCount = 0;
+    
+    let particles = [];
+    
+    class Particle {
+        constructor(x, y){
+            this.x = x;
+            this.y = y;
+            this.size = random(30,40)
+            this.xv = random(-8, 8);
+            this.yv = random(-8, 8);
+            this.bright = random(30, 80)
+        }
+        draw(){
+            
+
+            
+            parts.fillStyle = "rgb("+(250 - this.bright)+"," +  (153 - this.bright)+ ", " + (8 - this.bright)+")"
+            
+            ellipse(this.x, this.y, this.size, this.size)
+            
+            parts.fillStyle = "rgb("+(255 + this.bright)+"," +  (255 + this.bright)+ ", " + (255 + this.bright)+")"            
+            ellipse(this.x, this.y, this.size/2, this.size/2)
+
+        }
+        update(){
+            this.draw();
+            
+            if(frameCount % 3 === 0){
+            
+            this.x +=  Math.sin(frameCount/28 + this.xv)*2;
+            
+            this.y +=  Math.sin(frameCount/25 + this.yv)*2;
+            
+            this.size +=  Math.sin(frameCount/25 + this.yv + this.xv)*0.5;
+            
+            this.bright +=  Math.sin(frameCount/25 + this.yv * this.xv)*0.1;
+}
+        }
+    }
+    
+    
+        
+        for(let i = 0; i < width/50; i ++){
+            particles.push(new Particle(random(0, width), random(0, height)))
+        }            
+    //    }
+        
+        let pageY = 0;
+        
+        function draw(){
+            requestAnimationFrame(draw);
+            
+            pageY = document.documentElement.scrollTop;
+            
+
+            ctx.fillStyle = "black"
+            
+            // ctx.fillRect(-600 + pageY * 2, 0, 600, 600);
+            // ctx.fillRect(600 - pageY * 2, 0, 600, 600);
+            parts.clearRect(0, 0, width, height)
+            
+            parts.fillStyle = "black"
+            
+            parts.save();
+            
+            parts.filter = "blur(10px)"
+            for(let particle of particles){
+                particle.update();
+            }
+            parts.restore();
+            for(let particle of particles){
+               parts.fillStyle = "white"
+               
+               ellipse(particle.x, particle.y, particle.size/3, particle.size/3)
+            }
+            
+            frameCount ++;
+        }
+        
+        draw();
+        })();
+    </script>
+    
+
+    
+    <!--programs page-->
+    <script type>
+
+/****list item template****//*
+    [
+        "program link",
+        "program name,
+    ],
+*/
+
+var list_item =  [
+    [
+        "https://www.khanacademy.org/computer-programming/unchecked-chaosgamekhantober/6144072394588160",
+        "Unchecked Chaos",
+        134
+    ],
+    [
+        "https://www.khanacademy.org/python-program/game/4850928290807808",
+        "Game",
+        232
+    ],
+    [
+        "https://www.khanacademy.org/computer-programming/jump-a-25d-platformer-fdjk/5239169219674112",
+        "2.5D Platformer",
+        159
+    ],
+    [
+        "https://www.khanacademy.org/computer-programming/rise-of-the-rooster-fixed-falling/6206095891742720",
+        "Rise of the Rooster",
+        70
+    ],
+    [
+        "https://www.khanacademy.org/computer-programming/idk/5277216494698496",
+        "Perpetual Abyss[hard mode added]",
+        66
+    ],
+    [
+        "https://www.khanacademy.org/computer-programming/royal-breakfast/5013243927052288",
+        "Royal Breakfast",
+        55
+    ],
+    [
+        "https://www.khanacademy.org/computer-programming/khan-academy-clone/5251222973104128",
+        "Khan Academy Clone",
+        131
+    ],
+    [
+        "https://www.khanacademy.org/computer-programming/fruit-ninja/5928072951808000",
+        "Fruit Ninja",
+        71
+    ],
+    [
+        "https://www.khanacademy.org/computer-programming/vicky-jr/5217166176141312",
+        "Vicky jr",
+        68
+    ],
+    [
+        "https://www.khanacademy.org/computer-programming/so-alive/5145813037203456",
+        "So Alive",
+        64
+    ],
+    [
+        "https://www.khanacademy.org/computer-programming/memory-matchkhantober/5415666279104512",
+        "Memory Match",
+        72
+    ],
+    [
+        "https://www.khanacademy.org/computer-programming/touch-the-skykhantober/4938929455874048",
+        "Touch the sky",
+        51
+    ],
+    [
+        "https://www.khanacademy.org/computer-programming/castle-twinkle-dee-toeskhantober/5223494577668096",
+        "Castle Twinkle Dee Toes[Khantober]",
+        65
+    ],
+    [
+        "https://www.khanacademy.org/computer-programming/3d-wolf/5933794411593728",
+        "3D wolf",
+        101
+    ],
+    [
+        "https://www.khanacademy.org/computer-programming/fox-point-by-point/4612047771713536",
+        "Fox Point by Point",
+        49
+    ],
+    [
+        "https://www.khanacademy.org/computer-programming/face/5691729327013888",
+        "Face",
+        34
+    ],
+    [
+        "https://www.khanacademy.org/computer-programming/khantober-what-it-feels-like-to-run-xccross-countrychadtober/5680707921166336",
+        "What it Feels Like to Run Cross-Country",
+        42
+    ],
+    [
+        "https://www.khanacademy.org/computer-programming/to-the-highest-startths/4942524245262336",
+        "To the Highest Star",
+        40
+    ],
+    [
+        "https://www.khanacademy.org/computer-programming/the-journey/4942728498298880",
+        "The Journey",
+        40
+    ],
+    [
+        "https://www.khanacademy.org/computer-programming/the-maze/6278107021623296",
+        "The Maze",
+        34
+    ],
+    [
+        "https://www.khanacademy.org/computer-programming/dedication-fixed-again/6044404415119360",
+        "Dedication",
+        30
+    ],
+    [
+        "https://www.khanacademy.org/computer-programming/l/5420068320165888",
+        "₡₳l₥",
+        29
+    ],
+    [
+        "https://www.khanacademy.org/computer-programming/winston-dodge/4557604075782144",
+        "Winston Dodge",
+        29
+    ],
+];
+
+
+var li = function (url,name,about){
+    var new_li = $("<div>");
+    var new_img = $("<img>");
+    var new_a = $("<a>");
+    var new_em = $("<em>");
+    var new_span = $("<span>");
+    new_img.attr("src",url+"/latest.png");
+    new_img.attr("width","100px");
+    new_a.attr("href",url);
+    new_em.text(name);
+    new_span.attr("class","hidden")
+    new_span.html(about);
+    new_a.attr("target","_blank");
+    $(new_a).append(new_img);
+    $(new_a).append(new_em);
+    $(new_li).append(new_a);
+    $("#list").append(new_li);
+};
+
+
+
+
+    for(var i = 0;i<list_item.length;i++){
+    li(list_item[i][0],list_item[i][1],list_item[i][2])
+    
+
+    }
+    
+
+
+    
+</script>
+
+<script type>
+    
+var Hello_People =  [
+    [
+        "My Current WIPs",
+        "9/3/25",
+        "Well I am working on a couple of projects that might never get finished first I want to finish <a target = '_blank' href = 'https://www.khanacademy.org/computer-programming/jump-a-25d-platformer-fdjk/5239169219674112'>2.5D Platformer</a>. and <a target = '_blank' href = 'https://www.khanacademy.org/computer-programming/royal-breakfast/5013243927052288'>Royal Breakfast</a> then I have to finish my <a target = '_blank' href = 'https://www.khanacademy.org/computer-programming/wip/4868436949123072'>canvas tutorial</a>(I'll probably just start from scrach when I do though)."
+    ],
+    [
+        "New Subpage",
+        "9/3/25",
+        "Hello peoples this is my new subpage it's a little lazy, but I hope you like it."
+    ],
+];
+        
+    function article(title, date, content){
+    var new_li = $("<div>");
+    var new_h1 = $("<h1>");
+    var new_h6 = $("<h6>");
+    var new_p = $("<p>");
+    new_h1.text(title);
+    new_h6.text(date);
+    new_p.html(content);
+    new_li.attr("class","ick")
+    $(new_li).append(new_h1);
+    $(new_li).append(new_h6);
+    $(new_li).append(new_p);
+    $("#HelloPeople").append(new_li);
+};
+
+for(let i = Hello_People.length - 1; i !== -1; i --){
+    article(Hello_People[i][0], Hello_People[i][1], Hello_People[i][2])
+}
+
+
+    
+</script>
+    
+    <script type>
+    function scene(scene){
+        var pages = document.getElementsByClassName("page");
+        
+        for(var i = 0;i < pages.length;i++){
+            pages[i].style.display = "none";
+        }
+        pages[scene-1].style.display = "block";
+        window.scroll(0, 0);
+
+    }
+    scene(1);
+    </script>
+    
+        <!--fullscreen function-->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.4/jquery.min.js"></script>
+
+
+    <script type>
+
+        var thing = 0;
+
+        var speed = 1;
+        function title(){
+            window.top.postMessage(JSON.stringify({
+                "action": "page-info",
+                "title": "Vicioustrex's subpage 3.0".substring(0, thing)+"|"
+            }), "https://www.khanacademy.org/")
+            
+            if(thing == 33){
+                speed = -1
+            }else if(thing == -1){
+                speed = 1
+            }
+                thing += speed;
+
+        }
+        window.setInterval(title,140);
+    </script>
+
+
+    </body>
+</html>
+
+
